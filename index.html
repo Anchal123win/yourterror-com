@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nickify</title>
+  
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Boldonse&display=swap" rel="stylesheet">
+  
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: black;
+      background-size: 300% 300%;
+      animation: gradientMove 12s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      color: #fff;
+    }
+
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    header {
+      width: 100%;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    header h1 {
+      font-family: "Boldonse", sans-serif;
+      font-size: 28px;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    nav i {
+      font-size: 28px;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    main {
+      margin-top: 60px;
+      width: 90%;
+      max-width: 600px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .card h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #f1f1f1;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    button {
+      padding: 12px 18px;
+      background: #4cc9f0;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+      color: #111;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover {
+      background: #4895ef;
+      color: #fff;
+    }
+
+    .output {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      font-size: 18px;
+      word-break: break-word;
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 15px;
+      font-size: 14px;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nickify</h1>
+     <h2 >by abhinav</h2>
+    <nav>
+      <i class="ri-menu-line"></i>
+    </nav>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2><i class="ri-pencil-fill"></i> Convert Your Nickname</h2>
+      
+      <div class="input-group">
+        <input type="text" id="nickname" placeholder="Enter your nickname...">
+        <button onclick="convertNick()"><i class="ri-magic-line"></i> Go</button>
+      </div>
+
+      <div class="output" id="result">Your converted nickname will appear here</div>
+      <br>
+      <button onclick="copyNick()"><i class="ri-file-copy-line"></i> Copy</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>⚡ Made with ❤ for stylish nicknames</p>
+  </footer>
+
+  <script>
+    function toSmallCaps(text) {
+      const map = {
+        'a':'ᴀ','b':'ʙ','c':'ᴄ','d':'ᴅ','e':'ᴇ','f':'ғ','g':'ɢ','h':'ʜ','i':'ɪ','j':'ᴊ','k':'ᴋ',
+        'l':'ʟ','m':'ᴍ','n':'ɴ','o':'ᴏ','p':'ᴘ','q':'ǫ','r':'ʀ','s':'s','t':'ᴛ','u':'ᴜ',
+        'v':'ᴠ','w':'ᴡ','x':'x','y':'ʏ','z':'ᴢ'
+      };
+      return text.split("").map(ch => {
+        if (ch === " ") return "ㅤ"; // hangul filler for space
+        const lower = ch.toLowerCase();
+        return map[lower] ? map[lower] : ch;
+      }).join("");
+    }
+
+    function convertNick() {
+      let input = document.getElementById("nickname").value.trim();
+      let result = toSmallCaps(input);
+      document.getElementById("result").innerText = result || "Please enter a nickname.";
+    }
+
+    function copyNick() {
+      let text = document.getElementById("result").innerText;
+      if (text && text !== "Your converted nickname will appear here" && text !== "Please enter a nickname.") {
+        navigator.clipboard.writeText(text);
+        alert("Copied to clipboard!");
+      }
+    }
+  </script>
+</body>
+</html>
