@@ -3,38 +3,634 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nickify</title>
-  
-  <!-- Google Font -->
+  <title>YOUR TERROR - Guild</title>
+
+  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Boldonse&display=swap" rel="stylesheet">
-  
-  <!-- Remix Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
-  
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:"Poppins",sans-serif; background:#0a1a24; color:#fff; min-height:100vh; }
+    header { width:100%; height:45px; background:#000; display:flex; align-items:center; justify-content:space-between; padding:0 15px; position:fixed; top:0; left:0; z-index:1000; }
+    .logo { font-family:"Boldonse",sans-serif; font-size:22px; letter-spacing:1px; color:#00f0a8; }
+    .menu-icon { font-size:24px; cursor:pointer; color:#fff; }
+    nav { position:fixed; top:45px; right:-220px; width:200px; background:#111; height:100%; padding:20px; transition:0.3s ease; }
+    nav.active { right:0; }
+    nav ul { list-style:none; }
+    nav ul li { margin:15px 0; }
+    nav ul li a { color:#fff; text-decoration:none; font-size:16px; transition:0.3s; }
+    nav ul li a:hover { color:#00f0a8; }
+    main { padding:70px 20px 20px; }
+    section { display:none; animation:fadeIn 0.5s ease; }
+    section.active { display:block; }
+    @keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+    h2 { font-size:26px; margin-bottom:15px; color:white; }
+    p { font-size:16px; line-height:1.6; color:#ddd; margin-bottom:50px; }
+    footer { text-align:center; padding:15px; margin-top:30px; font-size:14px; color:#aaa; }
+    .about { padding:50px 20px; text-align:center; color:#fff; }
+    .about-title h2 { font-size:2rem; margin-bottom:20px; color:#00f0a8; }
+    .guild-story { max-width:800px; margin:0 auto 40px; line-height:1.7; font-size:1.1rem; }
+    .team-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:20px; }
+    .player-card { background:#0d2533; padding:20px; border-radius:12px; transition:transform 0.3s ease, box-shadow 0.3s ease; }
+    .player-card h3 { margin-bottom:10px; font-size:1.2rem; color:yellow; }
+    .player-card:hover { transform:translateY(-5px); box-shadow:0px 6px 15px rgba(0,0,0,0.5); }
+    #logoutBtn { background:#00f0a8; border:none; padding:6px 12px; border-radius:6px; font-weight:bold; cursor:pointer; }
+    
+    /* Login Page */
+.login-container {
+  text-align: center;
+  padding: 50px;
+  max-width: 350px;
+  margin: 100px auto;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  box-shadow: 0px 6px 20px rgba(0,0,0,0.6);
+}
+
+.login-container h2 {
+  color: #00f0a8;
+  margin-bottom: 20px;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 14px;
+}
+
+.login-container input::placeholder {
+  color: #ccc;
+}
+
+.login-container button {
+  padding: 10px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #00f0a8;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-container button:hover {
+  background: #00c388;
+}
+
+.login-container p {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #bbb;
+}
+/* Popup Overlay */
+.popup-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7); /* darker & cleaner overlay */
+  display: none; /* hidden by default */
+  align-items: center; justify-content: center;
+  z-index: 2000;
+}
+
+/* Popup Box */
+.popup-box {
+  background: rgba(0, 0, 0, 0.85); /* dark semi-transparent */
+  backdrop-filter: blur(12px);    /* modern glassy blur */
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  width: 90%;
+  max-width: 380px;
+  box-shadow: 0 8px 35px rgba(0,0,0,0.6);
+  color: #fff; /* text color */
+}
+
+.popup-box h2 {
+  color: #00f0a8; /* bright accent color */
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+}
+
+.popup-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 14px;
+}
+
+.popup-box input::placeholder {
+  color: #aaa;
+}
+
+.popup-actions {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.popup-actions button {
+  flex: 1;
+  margin: 0 5px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.popup-actions button:first-child {
+  background: #444;
+  color: #fff;
+}
+
+.popup-actions button:last-child {
+  background: #00f0a8;
+  color: #000;
+}
+
+.popup-actions button:hover {
+  opacity: 0.85;
+}
+
+#topPlayersContainer {
+  margin: 40px 0;
+  text-align: center;
+}
+
+#topPlayersContainer h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #00f0a8;
+}
+
+.top-players-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;       /* space between cards */
+  flex-wrap: wrap; /* responsive stacking */
+}
+
+.top-player-card {
+  position: relative;
+  background: #0d2533;
+  padding: 20px;
+  border-radius: 12px;
+  color: #fff;
+  width: 180px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.top-player-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+}
+
+.rank-badge {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  background: gold;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+}
+
+.top-player-card[data-rank="1"] .rank-badge {
+  background: #FFD700; /* Gold */
+}
+
+.top-player-card[data-rank="2"] .rank-badge {
+  background: #C0C0C0; /* Silver */
+}
+
+.top-player-card[data-rank="3"] .rank-badge {
+  background: #CD7F32; /* Bronze */
+}
+
+.top-player-card h3 {
+  margin: 10px 0 5px;
+  font-size: 1.2rem;
+}
+
+.top-player-card p {
+  font-size: 1rem;
+  color: #ddd;
+}
+.top-players-container {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.top-players-container h2 {
+  color: #00f0a8;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+}
+
+/* Card Layout */
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #0d2533;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.player-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+/* Medal/Badge */
+.badge {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+}
+
+.badge img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Player Info */
+.player-info h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #fff200; /* default */
+}
+
+.player-info p {
+  margin: 2px 0 0 0;
+  color: #ccc;
+  font-size: 0.95rem;
+}
+
+/* Rank Colors */
+.rank-1 .player-info h3 { color: #FFD700; } /* Gold */
+.rank-2 .player-info h3 { color: #C0C0C0; } /* Silver */
+.rank-3 .player-info h3 { color: #CD7F32; } /* Bronze */
+
+/* Optional: Make medals slightly larger for rank 1 */
+.rank-1 .badge img { transform: scale(1.1); }
+.rank-2 .badge img { transform: scale(1); }
+.rank-3 .badge img { transform: scale(0.95); }
+
+/* Responsive */
+@media(max-width: 500px){
+  .player-card {
+    flex-direction: column;
+    align-items: center;
+  }
+  .player-info h3 { text-align: center; }
+  .player-info p { text-align: center; }
+}
+.fontgen-box {
+  max-width: 450px;
+  margin: 40px auto;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+  text-align: center;
+  color: #fff;
+}
+
+.fontgen-box input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 16px;
+}
+
+.fontgen-box button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #00f0a8;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.fontgen-box button:hover {
+  background: #00c388;
+}
+
+.output-box {
+  background: rgba(0,0,0,0.3);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 20px;
+  word-wrap: break-word;
+  font-size: 18px;
+  color: #00f0a8;
+}
+
+
+  </style>
+</head>
+<body>
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="login-container">
+  <h2>Login &nbsp;<i class="ri-user-line"></i></h2>
+  <input type="text" id="username" placeholder="Username"><br><br>
+  <input type="password" id="password" placeholder="Password"><br><br>
+  <button id="registerBtn">Register</button>
+  <button id="loginBtn">Login</button>
+  <p>Create username and password if you don't have one</p>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage" style="display:none;">
+  <header>
+    <div class="logo">YOUR TERROR</div>
+    <div>
+      <i class="ri-menu-line menu-icon" onclick="toggleMenu()"></i>
+      <button id="logoutBtn" onclick="logoutUser()">Logout</button>
+    </div>
+  </header>
+
+    <!-- CHAT ROOM -->
+
+ 
+ 
+
+
+    <nav id="sideMenu">
+      <ul>
+        <li><a href="#" onclick="showPage('home')">Home</a></li>
+        <li><a href="#" onclick="showPage('about')">About Us</a></li>
+        <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        <li><a href="#" onclick="showPage('profile')"><i class="ri-user-line"></i> Profile</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- HOME -->
+      <section id="home" class="active">
+        <h2>Welcome to YOUR TERROR Guild</h2>
+       
+ <div class="fontgen-box">
+  <h2>Small Cap Font Generator ✨</h2>
+  <input type="text" id="inputName" placeholder="Enter text...">
+  <button id="generateBtn">Generate</button>
+  <div id="outputBox" class="output-box">Your styled name will appear here...</div>
+  <button id="copyBtn" style="display:none;">Copy</button>
+</div>
+
+    <!-- Featured Image Card -->
+<div class="image-card" style="margin-top:40px; display:flex; justify-content:center;">
+  <div style="background:#0d2533; border-radius:12px; padding:15px; box-shadow:0 6px 20px rgba(0,0,0,0.5); max-width:400px; width:100%; text-align:center;">
+    <img src="https://i.postimg.cc/NM5S1Cb0/unnamed.png" alt="Guild Banner" style="width:100%; border-radius:12px;">
+    <p style="margin-top:10px; color:#fff; font-weight:bold;">YOUR TERROR Guild Banner</p>
+  </div>
+</div>   <p>We are a powerful Free Fire guild united by passion, strategy, and teamwork. Join us in battles and make your name legendary.</p>
+
+     <!-- Followers -->
+        <div style="margin-top:30px; text-align:center;">
+          <button id="followBtn" style="background:#00f0a8; border:none; padding:12px 25px; color:#000; font-weight:bold; font-size:16px; border-radius:8px; cursor:pointer;">Follow</button>
+          <p id="followersCount" style="margin-top:15px; font-size:18px; color:#fff;">Followers: 0</p>
+        </div>
+        
+        
+<div class="top-players-container">
+  <h2>🏆 Top 3 Glory Players This Week 🏆</h2>
+  <div class="player-card rank-1">
+    <div class="badge">
+      <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f947.svg" alt="Rank 1">
+    </div>
+    <div class="player-info">
+      <h3>YT NOVA-XL</h3>
+      <p>Glory:5200</p>
+    </div>
+  </div>
+
+  <div class="player-card rank-2">
+    <div class="badge">
+      <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f948.svg" alt="Rank 2">
+    </div>
+    <div class="player-info">
+      <h3>YT ALEX PRIME</h3>
+      <p>Glory: 4800</p>
+    </div>
+  </div>
+
+  <div class="player-card rank-3">
+    <div class="badge">
+      <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f949.svg" alt="Rank 3">
+    </div>
+    <div class="player-info">
+      <h3>YT RAJU</h3>
+      <p>Glory: 4600</p>
+    </div>
+  </div>
+</div>
+        <!-- JotForm -->
+        <div style="position:relative; width:100%; max-width:100%; margin-top:40px;">
+          <iframe title="Guild Join Form" src="https://form.jotform.com/252493431515051" width="100%" height="1050" style="border:none; border-radius:10px;"></iframe>
+          <div style="position:absolute; bottom:0; left:0; width:100%; height:2cm; background:#000; color:#fff; font-weight:bold; display:flex; align-items:center; justify-content:center; border-radius:0 0 10px 10px;">YOUR TERROR GUILD</div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="about">
+          <div class="about-title"><h2>About Us</h2></div>
+          <div class="guild-story">
+            <p><strong>YOUR TERROR</strong> was founded on <b>7 September</b> by <b>YT ABHINAV</b> (Leader) and <b>YT RAJU</b> (Co-Founder). In less than a week, our guild achieved <b>90k Glory Points</b> and grew to <b>40 loyal members</b>. Everyone in the guild is treated like family, and together we fight with unity, strategy, and respect.</p>
+          </div>
+          <div class="team-grid">
+            <div class="player-card"><h3>YT ABHINAV</h3><p><b>Founder • IGL • Rusher • Sniper</b></p></div>
+            <div class="player-card"><h3>YT RAJU</h3><p><b>Co-Founder • Supportive Rusher</b></p></div>
+            <div class="player-card"><h3>YT VIKRAM</h3><p><b>Core Rusher</b></p></div>
+            <div class="player-card"><h3>YT SHUBHAM</h3><p><b>Rifler</b></p></div>
+            <div class="player-card"><h3>YT ANSH</h3><p><b>Rifler</b></p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Want to join our guild or collaborate? Reach out anytime!</p>
+        <p>Email: yourterror.guild@gmail.com</p>
+        <p>Discord: discord.gg/yourterror</p>
+      </section>
+      
+      <!-- PROFILE -->
+<section id="profile">
+  <h2>Profile</h2>
+  <p>Welcome, <span id="profileUsername"></span> 👋</p>
+</section>
+    </main>
+
+    <footer>
+      <p>© 2025 YOUR TERROR Guild. All rights reserved.</p>
+    </footer>
+  </div></div>
+
+  <!-- Firebase + Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.17.2/firebase-app.js";
+    import { getDatabase, ref, set, get, update } from "https://www.gstatic.com/firebasejs/9.17.2/firebase-database.js";
+
+    // Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyA8kPWDqSSYHywwC0UxJ2OwLWmjfGqKBVg",
+      authDomain: "followercounter01.firebaseapp.com",
+      projectId: "followercounter01",
+      storageBucket: "followercounter01.firebasestorage.app",
+      messagingSenderId: "585124609262",
+      appId: "1:585124609262:web:ccaca06f8837f25f1147ff",
+      measurementId: "G-6BPXR44B3C",
+      databaseURL: "https://followercounter01-default-rtdb.firebaseio.com/"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Register
+    async function registerUser() {
+      const user = username.value.trim();
+      const pass = password.value.trim();
+      if (!user || !pass) return alert("Enter username and password!");
+      await set(ref(db, "users/" + user), { password: pass });
+      alert("User registered! Now login.");
     }
 
-    body {
-      font-family: "Poppins", sans-serif;
-      background: black;
-      background-size: 300% 300%;
-      animation: gradientMove 12s ease infinite;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      color: #fff;
-    }
+    // Login
+    async function loginUser() {
+  const user = username.value.trim();
+  const pass = password.value.trim();
+  const snap = await get(ref(db, "users/" + user));
+  if (snap.exists() && snap.val().password === pass) {
+    loginPage.style.display = "none";
+    mainPage.style.display = "block";
 
-    @keyframes gradientMove {
-      0% {background-position: 0% 50%;}
-      50% {background-position: 100% 50%;}
-      100% {background-position: 0% 50%;}
+    // ✅ set profile username
+    document.getElementById("profileUsername").innerText = user;
+
+    // 🔥 show popup AFTER login
+    document.getElementById("userInfoPopup").style.display = "flex";
+
+    loadFollowers();
+  } else {
+    alert("Invalid username or password");
+  }
+}
+    // Logout
+    function logoutUser() {
+      loginPage.style.display = "block";
+      mainPage.style.display = "none";
+      username.value = "";
+      password.value = "";
+    }
+    window.logoutUser = logoutUser;
+
+    // Followers
+    const followBtn = document.getElementById("followBtn");
+    const followersCount = document.getElementById("followersCount");
+    async function loadFollowers() {
+      const snap = await get(ref(db, "followers/count"));
+      if (snap.exists()) followersCount.textContent = "Followers: " + snap.val();
+    }
+    async function addFollower() {
+      const snap = await get(ref(db, "followers/count"));
+      let count = snap.exists() ? snap.val() : 0;
+      count++;
+      await update(ref(db, "followers"), { count });
+      followersCount.textContent = "Followers: " + count;
+    }
+    followBtn.addEventListener("click", addFollower);
+
+    // Events
+    registerBtn.addEventListener("click", registerUser);
+    loginBtn.addEventListener("click", loginUser);
+    window.toggleMenu = () => sideMenu.classList.toggle("active");
+    window.showPage = (id) => { document.querySelectorAll("main section").forEach(s=>s.classList.remove("active")); document.getElementById(id).classList.add("active"); sideMenu.classList.remove("active"); };
+    
+    // SHOW POPUP AFTER LOGIN
+const userInfoPopup = document.getElementById("userInfoPopup");
+
+window.skipPopup = () => {
+    userInfoPopup.style.display = "none";
+};
+
+// SAVE USER INFO TO FIREBASE
+window.saveUserInfo = async () => {
+    const user = username.value.trim();
+    const uid = document.getElementById("uid").value.trim();
+    const rank = document.getElementById("rank").value.trim();
+    const glory = document.getElementById("glory").value.trim();
+
+    await update(ref(db, "users/" + user), { uid, rank, glory });
+
+    userInfoPopup.style.display = "none";
+};
+  </script><script>
+      document.getElementById("generateBtn").addEventListener("click", () => {
+  const text = document.getElementById("inputName").value.trim();
+  if (!text) return alert("Enter text first!");
+
+  const smallCapsMap = {
+    a: "ᴀ", b: "ʙ", c: "ᴄ", d: "ᴅ", e: "ᴇ", f: "ғ",
+    g: "ɢ", h: "ʜ", i: "ɪ", j: "ᴊ", k: "ᴋ", l: "ʟ",
+    m: "ᴍ", n: "ɴ", o: "ᴏ", p: "ᴘ", q: "ǫ", r: "ʀ",
+    s: "s", t: "ᴛ", u: "ᴜ", v: "ᴠ", w: "ᴡ", x: "x",
+    y: "ʏ", z: "ᴢ"
+  };
+
+  const filler = "ㅤ";
+  const words = text.split(" ");
+  const convertedWords = words.map(word => {
+    return [...word.toLowerCase()]
+      .map(ch => smallCapsMap[ch] || ch)
+      .join("");
+  });
+
+  const result = convertedWords.join(filler);
+  document.getElementById("outputBox").textContent = result;
+  document.getElementById("copyBtn").style.display = "inline-block";
+});
+
+document.getElementById("copyBtn").addEventListener("click", () => {
+  const text = document.getElementById("outputBox").textContent;
+  navigator.clipboard.writeText(text);
+  alert("Copied!");
+}); </script>
+
+</body>
+</html>      100% {background-position: 0% 50%;}
     }
 
     header {
